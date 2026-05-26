@@ -1,0 +1,50 @@
+# docker-compose.yml
+#
+# Required env vars (read from the project-root .env file, which docker compose
+# auto-loads). Missing or empty values cause `docker compose up` to exit
+# immediately with the error message shown after `:?`.
+#
+# Quick start:
+#   cp .env.example .env      # then fill in real values
+#   docker compose up --build
+
+services:
+  app:
+    build: .
+    container_name: rl-env-search-app
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?OPENAI_API_KEY is required. Copy .env.example to .env and fill in your OpenAI API key.}
+      AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT:?AZURE_SEARCH_ENDPOINT is required. Set it to https://<your-service>.search.windows.net in .env.}
+      AZURE_SEARCH_API_KEY: ${AZURE_SEARCH_API_KEY:?AZURE_SEARCH_API_KEY is required. Get this from the Azure portal Keys blade and put it in .env.}
+      AZURE_SEARCH_INDEX_NAME: ${AZURE_SEARCH_INDEX_NAME:-rl-envs}
+      ACR_LOGIN_SERVER: ${ACR_LOGIN_SERVER:-dummyregistry.azurecr.io}
+      APP_ENV: ${APP_ENV:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)"
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    container_name: rl-env-search-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped

@@ -1,0 +1,352 @@
+{
+  "envs": [
+    {
+      "env_id": "hopper-v1",
+      "env_definition": "Continuous control walking environment. A bipedal agent learns to hop forward without falling over. Observation: Box(11,). Action: Box(3,). Reward: forward velocity minus control cost. Framework: MuJoCo. Max steps: 1000.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/hopper:latest"
+    },
+    {
+      "env_id": "half-cheetah-v1",
+      "env_definition": "Planar quadruped running task. Agent must learn a stable galloping gait to maximize forward speed. Observation: Box(17,). Action: Box(6,). Reward: forward velocity. Framework: MuJoCo.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/half-cheetah:latest"
+    },
+    {
+      "env_id": "ant-walk-v1",
+      "env_definition": "Quadruped four-legged robot learning to walk forward on flat terrain. Observation: Box(111,). Action: Box(8,). Reward: distance covered minus energy cost. Framework: MuJoCo.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/ant-walk:latest"
+    },
+    {
+      "env_id": "reacher-v1",
+      "env_definition": "Two-joint robotic arm must move its fingertip to a randomly placed target. Observation: Box(11,). Action: Box(2,). Reward: negative distance to target. Framework: MuJoCo.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/reacher:latest"
+    },
+    {
+      "env_id": "fetch-pick-and-place-v1",
+      "env_definition": "Robotic arm with a parallel-jaw gripper must pick up a block from a table and move it to a target position in 3D space. Sparse reward on successful placement. Observation: Box(25,). Action: Box(4,).",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/fetch-pick-and-place:latest"
+    },
+    {
+      "env_id": "franka-cube-stack-v1",
+      "env_definition": "Franka Panda 7-DoF arm learns to stack one cube on top of another. Dense shaped reward combining gripper-to-cube distance and stacking height. Useful for sim-to-real manipulation research.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/franka-cube-stack:latest"
+    },
+    {
+      "env_id": "shadow-hand-rotate-v1",
+      "env_definition": "Shadow Dexterous Hand must rotate a block in-hand to match a target orientation. 24 actuators, high-dimensional dexterous manipulation benchmark. Sparse success reward.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/shadow-hand-rotate:latest"
+    },
+    {
+      "env_id": "cartpole-v1",
+      "env_definition": "Classic control benchmark. Balance a pole upright on a moving cart by applying left/right forces. Observation: Box(4,). Action: Discrete(2). Reward: +1 per timestep alive. Episode ends when the pole falls.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/cartpole:latest"
+    },
+    {
+      "env_id": "lunarlander-v1",
+      "env_definition": "Land a lunar module on a landing pad using thrusters. Continuous control physics environment with gravity and fuel cost. Reward shaped for soft landings between flags.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/lunarlander:latest"
+    },
+    {
+      "env_id": "atari-breakout-v1",
+      "env_definition": "Classic Atari 2600 game. Agent controls a paddle to deflect a ball and break colored bricks. Pixel observations 84x84 grayscale. Discrete(4) actions. Reward: bricks destroyed.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/atari-breakout:latest"
+    },
+    {
+      "env_id": "pong-v1",
+      "env_definition": "Two-paddle table tennis Atari game. Agent learns to beat a hardcoded opponent by intercepting the ball. Pixel observations. Reward: +1 score, -1 conceded.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/pong:latest"
+    },
+    {
+      "env_id": "gridworld-nav-v1",
+      "env_definition": "Discrete navigation in a 10x10 gridworld. Agent must reach the goal cell while avoiding obstacles. Observation: Discrete(100). Action: Discrete(4) for N/E/S/W. Reward: -1 per step, +100 at goal.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/gridworld:latest"
+    },
+    {
+      "env_id": "maze-2d-v1",
+      "env_definition": "Procedurally generated 2D maze with walls and dead ends. Agent observes a local egocentric window and must navigate to a colored goal tile. Tests generalization across maze layouts.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/maze-2d:latest"
+    },
+    {
+      "env_id": "point-nav-3d-v1",
+      "env_definition": "First-person 3D indoor navigation. Agent must reach a goal coordinate using egocentric RGB-D observations. Built on Habitat simulator with photorealistic scanned apartments.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/point-nav-3d:latest"
+    },
+    {
+      "env_id": "starcraft-mini-v1",
+      "env_definition": "Multi-agent micromanagement scenarios from StarCraft II. Cooperative team of marines must defeat enemy units. Decentralized partial observation per unit. Used for QMIX, MAPPO baselines.",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/starcraft-mini:latest"
+    },
+    {
+      "env_id": "particle-spread-v1",
+      "env_definition": "Cooperative multi-agent particle world. N agents must cover N landmarks without colliding. Continuous 2D positions, shared reward based on minimum agent-to-landmark distances.",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/particle-spread:latest"
+    },
+    {
+      "env_id": "web-browser-click-v1",
+      "env_definition": "Computer-use environment. Agent operates a real browser via DOM observations and mouse/keyboard actions to complete tasks like booking flights or filling forms. Reward: task success.",
+      "use_case": "computer_use",
+      "registry_url": "dummyregistry.azurecr.io/envs/web-browser-click:latest"
+    },
+    {
+      "env_id": "terminal-shell-v1",
+      "env_definition": "Linux terminal sandbox. Agent must accomplish file management tasks (find, grep, mv, chmod) using shell commands. Observation: stdout text. Action: shell command string. Reward: task verification.",
+      "use_case": "computer_use",
+      "registry_url": "dummyregistry.azurecr.io/envs/terminal-shell:latest"
+    },
+    {
+      "env_id": "isaac-gym-humanoid-v1",
+      "env_definition": "GPU-accelerated humanoid locomotion in NVIDIA Isaac Gym. Runs up to 4096 parallel environments on a single GPU using PhysX 5 with end-to-end CUDA tensors. Observation: Box(108,). Action: Box(21,). Reward: forward velocity minus joint torque penalty.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/isaac-gym-humanoid:latest"
+    },
+    {
+      "env_id": "isaac-lab-anymal-rough-v1",
+      "env_definition": "ANYmal-C quadruped learning blind locomotion over procedurally generated rough terrain (stairs, slopes, gaps) in NVIDIA Isaac Lab. GPU-parallel rollouts at >50k steps/sec. Curriculum-based terrain difficulty.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/isaac-lab-anymal-rough:latest"
+    },
+    {
+      "env_id": "isaac-lab-franka-cabinet-v1",
+      "env_definition": "Franka Panda arm learns to open a cabinet drawer in Isaac Lab. GPU-batched contact-rich manipulation with domain randomization on drawer friction and pose. Dense reward shaping on handle distance and drawer joint angle.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/isaac-lab-franka-cabinet:latest"
+    },
+    {
+      "env_id": "isaac-lab-shadow-hand-cube-v1",
+      "env_definition": "Shadow Dexterous Hand reorienting a cube to a target rotation. Isaac Lab GPU implementation supports 16384 parallel envs. Observation: Box(384,). Action: Box(20,). Famous OpenAI dexterity benchmark, now 1000x faster on GPU.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/isaac-lab-shadow-hand-cube:latest"
+    },
+    {
+      "env_id": "brax-humanoid-v1",
+      "env_definition": "JAX-based differentiable humanoid running task using Google's Brax physics engine. Compiles via XLA to TPU/GPU, achieving millions of env steps/sec. Pure functional API enables jit, vmap, and end-to-end differentiable RL.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/brax-humanoid:latest"
+    },
+    {
+      "env_id": "brax-ant-massively-parallel-v1",
+      "env_definition": "Quadruped ant locomotion in Brax (JAX). Scales linearly to 8192+ parallel envs on a single A100. Used for benchmarking PPO/SAC throughput. Observation: Box(87,). Action: Box(8,).",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/brax-ant-massively-parallel:latest"
+    },
+    {
+      "env_id": "madrona-3d-hide-and-seek-v1",
+      "env_definition": "Multi-agent 3D hide-and-seek built on the Madrona GPU batch simulator. Runs thousands of independent worlds entirely on the GPU with ECS architecture. Hiders and seekers learn emergent tool use (ramps, boxes).",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/madrona-3d-hide-and-seek:latest"
+    },
+    {
+      "env_id": "envpool-atari-pong-v1",
+      "env_definition": "Pong wrapped in EnvPool \u2014 a high-performance C++ vectorized env runner. Achieves ~1M frames/sec on a 96-core box. Drop-in replacement for gym.vector with significantly lower Python overhead. Same Atari 84x84 pixel observations.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/envpool-atari-pong:latest"
+    },
+    {
+      "env_id": "waymax-driving-v1",
+      "env_definition": "Waymo's JAX-accelerated autonomous driving simulator. Replays real-world driving logs with controllable ego vehicle. Batched on TPU/GPU for closed-loop policy evaluation. Includes Waymo Open Motion Dataset scenarios.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/waymax-driving:latest"
+    },
+    {
+      "env_id": "warp-soft-body-deformable-v1",
+      "env_definition": "Differentiable soft-body manipulation built on NVIDIA Warp \u2014 a CUDA Python framework with autograd. Agent learns to fold a deformable cloth or knead dough. Gradients flow through the simulator for first-order RL methods.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/warp-soft-body-deformable:latest"
+    },
+    {
+      "env_id": "humanoid-walk-v1",
+      "env_definition": "Bipedal humanoid learning a stable walking gait in MuJoCo. Observation: Box(376,). Action: Box(17,). Reward: forward velocity minus contact cost. Notoriously high-dimensional control benchmark.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/humanoid-walk:latest"
+    },
+    {
+      "env_id": "humanoid-run-v1",
+      "env_definition": "Humanoid sprinting task with a higher target velocity than humanoid-walk. Encourages dynamic gaits like running. MuJoCo dm_control suite. Episode of 1000 steps.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/humanoid-run:latest"
+    },
+    {
+      "env_id": "swimmer-v1",
+      "env_definition": "Three-link snake-like agent learns to swim forward in a viscous 2D fluid. Observation: Box(8,). Action: Box(2,). Sparse reward on x-velocity. Notoriously hard exploration problem despite simple dynamics.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/swimmer:latest"
+    },
+    {
+      "env_id": "bipedal-walker-hardcore-v1",
+      "env_definition": "Box2D bipedal robot walking over procedurally generated terrain with stumps, pitfalls, and stairs. Reward shaped on forward progress and energy efficiency. LIDAR-style 1D range observations.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/bipedal-walker-hardcore:latest"
+    },
+    {
+      "env_id": "cassie-bipedal-walk-v1",
+      "env_definition": "Agility Robotics Cassie bipedal robot learning a periodic walking gait. Reward shaped on tracking target velocity and footstep periodicity. Used in sim-to-real transfer research at UC Berkeley and CMU.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/cassie-bipedal-walk:latest"
+    },
+    {
+      "env_id": "spot-locomotion-v1",
+      "env_definition": "Boston Dynamics Spot quadruped learning to walk on flat and uneven surfaces. PyBullet implementation with 12 actuated joints. Reward: tracking commanded velocity in body frame.",
+      "use_case": "robotics",
+      "registry_url": "dummyregistry.azurecr.io/envs/spot-locomotion:latest"
+    },
+    {
+      "env_id": "metaworld-mt10-v1",
+      "env_definition": "Meta-World MT10 multi-task manipulation benchmark. Single Sawyer arm trained on 10 distinct tasks (reach, push, pick-place, door-open, drawer-open, etc.) with task ID concatenated to observation. Tests multi-task generalization.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/metaworld-mt10:latest"
+    },
+    {
+      "env_id": "rlbench-multitask-v1",
+      "env_definition": "RLBench suite with 100+ tabletop manipulation tasks driven by a Franka arm in CoppeliaSim. RGB-D + proprio observations. Demonstrations available for behavior cloning and offline RL warmstart.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/rlbench-multitask:latest"
+    },
+    {
+      "env_id": "robosuite-door-open-v1",
+      "env_definition": "Robosuite environment where a Panda or Sawyer arm must turn a door handle and pull the door open. Contact-rich task with MuJoCo dynamics. Supports operational-space and joint-velocity controllers.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/robosuite-door-open:latest"
+    },
+    {
+      "env_id": "bimanual-cloth-folding-v1",
+      "env_definition": "Two 7-DoF arms collaboratively fold a square cloth into halves and quarters. Deformable cloth simulated with mass-spring model. Sparse reward on final fold geometry. Tests bimanual coordination.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/bimanual-cloth-folding:latest"
+    },
+    {
+      "env_id": "pour-water-v1",
+      "env_definition": "Robotic arm tilts a cup of simulated fluid particles into a target container without spilling. SoftGym FleX-based fluid physics. Dense reward on fraction of particles inside the target.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/pour-water:latest"
+    },
+    {
+      "env_id": "peg-in-hole-insertion-v1",
+      "env_definition": "Classic contact-rich assembly task. Arm must insert a cylindrical peg into a tight-tolerance hole using force feedback. Observation includes 6-axis F/T sensor readings. Reward: insertion depth.",
+      "use_case": "manipulation",
+      "registry_url": "dummyregistry.azurecr.io/envs/peg-in-hole-insertion:latest"
+    },
+    {
+      "env_id": "atari-montezuma-revenge-v1",
+      "env_definition": "Atari 2600 hard-exploration game. Agent navigates rooms full of traps, ladders and keys with extremely sparse rewards. Standard benchmark for curiosity-driven and intrinsic-motivation methods (RND, NGU, Agent57).",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/atari-montezuma-revenge:latest"
+    },
+    {
+      "env_id": "procgen-coinrun-v1",
+      "env_definition": "OpenAI Procgen CoinRun: procedurally generated platformer with new levels every episode. Tests generalization between training and test level distributions. 64x64 RGB observations, Discrete(15) actions.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/procgen-coinrun:latest"
+    },
+    {
+      "env_id": "nethack-v1",
+      "env_definition": "NetHack Learning Environment. Roguelike dungeon-crawler with procedurally generated levels, hundreds of items, and complex symbolic interactions. ASCII grid observations + structured game stats. Hard long-horizon exploration.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/nethack:latest"
+    },
+    {
+      "env_id": "minecraft-diamond-v1",
+      "env_definition": "MineRL ObtainDiamond challenge in Minecraft. Agent must chop wood, craft tools, mine stone, build a furnace and find diamond \u2014 all from raw pixel + inventory observations. Human demonstration dataset included.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/minecraft-diamond:latest"
+    },
+    {
+      "env_id": "crafter-v1",
+      "env_definition": "Open-world 2D Minecraft-inspired survival benchmark. 22 hierarchical achievements (collect wood, drink water, defeat zombie). Compact 64x64 pixel obs make it tractable while preserving multi-task structure.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/crafter:latest"
+    },
+    {
+      "env_id": "vizdoom-deathmatch-v1",
+      "env_definition": "ViZDoom 3D first-person shooter environment. Agent navigates corridors, picks up weapons and fights enemies in deathmatch mode. Pixel observations 160x120 RGB. Used in past VizDoom AI competitions.",
+      "use_case": "game_playing",
+      "registry_url": "dummyregistry.azurecr.io/envs/vizdoom-deathmatch:latest"
+    },
+    {
+      "env_id": "carla-urban-driving-v1",
+      "env_definition": "CARLA autonomous driving simulator. Ego vehicle navigates a photorealistic urban map with traffic, pedestrians and traffic lights. RGB + semantic-segmentation camera + GNSS observations. Continuous throttle/brake/steer.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/carla-urban-driving:latest"
+    },
+    {
+      "env_id": "airsim-drone-racing-v1",
+      "env_definition": "Microsoft AirSim quadrotor flying through a sequence of gate waypoints in an outdoor scene. Photorealistic Unreal Engine 4 rendering. Action: 4D rotor thrusts. Reward: gate progress minus time penalty.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/airsim-drone-racing:latest"
+    },
+    {
+      "env_id": "minigrid-doorkey-v1",
+      "env_definition": "MiniGrid DoorKey: agent in a small grid must pick up a key, unlock a door and reach a goal in the next room. Partial observation (7x7 view). Tests subgoal discovery and credit assignment.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/minigrid-doorkey:latest"
+    },
+    {
+      "env_id": "habitat-objectnav-v1",
+      "env_definition": "Facebook AI Habitat ObjectNav. Embodied agent navigates a photorealistic indoor scan to find an instance of a given object category (e.g. 'chair'). RGB-D + GPS+compass obs. Built on HM3D/Matterport3D scenes.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/habitat-objectnav:latest"
+    },
+    {
+      "env_id": "f1tenth-racing-v1",
+      "env_definition": "1/10th-scale autonomous race car on procedurally generated tracks. 2D LIDAR observations (1080 beams). Continuous steering and throttle. Reward: lap progress. Used in F1TENTH international competitions.",
+      "use_case": "navigation",
+      "registry_url": "dummyregistry.azurecr.io/envs/f1tenth-racing:latest"
+    },
+    {
+      "env_id": "google-research-football-v1",
+      "env_definition": "Google Research Football. 11-vs-11 soccer simulation with both single-agent and multi-agent modes. Three observation types (pixels, SMM, floats). Reward: scoring goals. Used in Kaggle Manager League competition.",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/google-research-football:latest"
+    },
+    {
+      "env_id": "overcooked-ai-v1",
+      "env_definition": "Two-player cooperative cooking game inspired by Overcooked. Agents must coordinate to chop onions, cook soup and serve dishes in a small kitchen layout. Tests human-AI coordination and zero-shot teamwork.",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/overcooked-ai:latest"
+    },
+    {
+      "env_id": "hide-and-seek-v1",
+      "env_definition": "OpenAI hide-and-seek in a 3D MuJoCo environment with movable boxes and ramps. Two teams compete; reward is +1/-1 based on visibility. Famous for emergent tool use and curriculum-like phase transitions.",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/hide-and-seek:latest"
+    },
+    {
+      "env_id": "melting-pot-territory-v1",
+      "env_definition": "DeepMind Melting Pot territory scenario. 8 agents claim resources on a shared 2D grid; rewards depend on territory control. Evaluates social generalization with held-out background populations.",
+      "use_case": "multi_agent",
+      "registry_url": "dummyregistry.azurecr.io/envs/melting-pot-territory:latest"
+    },
+    {
+      "env_id": "swe-bench-issue-fix-v1",
+      "env_definition": "SWE-Bench coding agent environment. Given a real GitHub issue and the host repository checked out in a sandbox, the agent must edit source files so that the hidden test suite passes. Action: shell + file edits. Reward: tests pass.",
+      "use_case": "computer_use",
+      "registry_url": "dummyregistry.azurecr.io/envs/swe-bench-issue-fix:latest"
+    },
+    {
+      "env_id": "osworld-desktop-v1",
+      "env_definition": "OSWorld benchmark. Agent operates a real Ubuntu desktop VM via screenshots + keyboard/mouse to complete office tasks across Chrome, LibreOffice, VS Code, GIMP, etc. Reward: task-specific verification scripts.",
+      "use_case": "computer_use",
+      "registry_url": "dummyregistry.azurecr.io/envs/osworld-desktop:latest"
+    },
+    {
+      "env_id": "android-mobile-tasks-v1",
+      "env_definition": "AndroidWorld emulator-based mobile-use environment. Agent controls a real Android emulator via touch gestures and ADB to complete tasks (send messages, set alarms, navigate apps). Observation: screen pixels + UI tree.",
+      "use_case": "computer_use",
+      "registry_url": "dummyregistry.azurecr.io/envs/android-mobile-tasks:latest"
+    }
+  ]
+}
